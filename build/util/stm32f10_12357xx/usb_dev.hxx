@@ -605,6 +605,7 @@ class UsbDev {
     static       uint8_t    _CONFIG_DESC              [],  // ... bLength field
                             _SERIAL_NUMBER_STRING_DESC[];  // ... all bytes
     static const uint8_t*   _STRING_DESCS[];
+    static const uint8_t    _NUM_STRING_DESCS;
 
     void    reset(),
             ctr  ();

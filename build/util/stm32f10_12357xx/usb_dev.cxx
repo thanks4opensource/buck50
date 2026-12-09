@@ -651,6 +651,10 @@ bool UsbDev::descriptor_request()
             return true;
 
         case Descriptor::STRING:
+            if (_setup_packet->value.bytes.byte0 >= _NUM_STRING_DESCS) {
+                usb->EPRN<0>().stat_rx(Usb::Epr::STAT_TX_STALL);
+                return false;
+            }
             _send_info.set(_STRING_DESCS[_setup_packet->value.bytes.byte0],
                            _STRING_DESCS[_setup_packet->value.bytes.byte0]
                                         [_DESCRIPTOR_SIZE_NDX            ]);
