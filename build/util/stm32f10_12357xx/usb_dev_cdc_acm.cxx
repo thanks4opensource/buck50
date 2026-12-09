@@ -150,6 +150,8 @@ const uint8_t   *UsbDev::_STRING_DESCS[] = {
     UsbDevCdcAcm::       device_string_desc(),
     UsbDev      ::serial_number_string_desc(),
 };
+const uint8_t    UsbDev::_NUM_STRING_DESCS =   sizeof(_STRING_DESCS)
+                                             / sizeof(_STRING_DESCS[0]);
 
 UsbDevCdcAcm::LineCoding UsbDevCdcAcm::_line_coding = {9600, 0, 0, 8} ;
 
